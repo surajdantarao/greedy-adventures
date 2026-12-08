@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111111;
+  --ink-2: #2b2b2b;
+  --ga-muted: #6b6b6b;
+  --ga-muted-2: #8a8a8a;
+  --mist: #f3f4f6;
+  --line: #e7e7e7;
+  --dark: #111111;
+  --sky: #2f7fe0;
+  --sky-soft: #e3eefe;
+  --mint: #0fa36b;
+  --mint-soft: #ddf4e9;
+  --star: #f5b400;
+  --wrap: 1200px;
+  --gap: 16px;
+  --head-gap: 24px;
+  --sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --display: var(--font-league-gothic), "Oswald", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--sans);
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--wrap) + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .display-heading {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.015em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-white {
+    background-color: #ffffff;
+    color: var(--ink);
+    border: 0;
+  }
+
+  .btn-white:hover:not(:disabled) {
+    background-color: #f3f4f6;
+  }
+
+  .btn-dark {
+    background-color: var(--dark);
+    color: #ffffff;
+    border: 0;
+  }
+
+  .btn-dark:hover:not(:disabled) {
+    background-color: #000000;
+  }
+
+  .btn-light {
+    background-color: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn-light:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+
+  .places-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .places-rail::-webkit-scrollbar,
+  .courses-rail::-webkit-scrollbar,
+  .reels-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .courses-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(calc((100% - 4 * var(--gap)) / 5), 220px);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 8px 4px 16px;
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+
+  .reels-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  @media (max-width: 1100px) {
+    .courses-rail {
+      grid-auto-columns: min(calc((100% - 3 * var(--gap)) / 4), 220px);
+    }
+    .reels-rail {
+      grid-auto-columns: calc((100% - 4 * var(--gap)) / 5);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .places-rail {
+      grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+    }
+    .courses-rail {
+      grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    }
+    .reels-rail {
+      grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .courses-rail {
+      grid-auto-columns: min(64%, 230px);
+    }
+    .reels-rail {
+      grid-auto-columns: min(46%, 180px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    :root {
+      --gap: 12px;
+    }
+    .places-rail {
+      grid-auto-columns: 44%;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 1000;
+    background-color: var(--ink);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(-160%);
+    transition: transform 0.2s;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
